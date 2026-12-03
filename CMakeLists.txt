@@ -187,7 +187,7 @@ if(NINTENDO_SWITCH)
     # The release, shown on the Homebrew Menu. Not a cache variable: a cache
     # entry keeps its first value, so an existing build folder would go on
     # showing the old release.
-    set(STREETV3NX_VERSION "0.0.1")
+    set(STREETV3NX_VERSION "1.0.0")
     nx_generate_nacp(streetv3nx.nacp
         NAME "NBA Street V3 (STREETV3NX)"
         AUTHOR "STREETV3NX contributors"
