@@ -13,24 +13,29 @@
 </p>
 
 > [!IMPORTANT]
-> **You need your own copy of NBA Street V3 for the original Xbox (NTSC / North American version).** No disc image,
-> game data or ready-made program is included: you build `STREETV3NX.nro` from your copy, so the result is yours
-> alone. Keep it to yourself.
+> **You need your own copy of NBA Street V3 for the original Xbox (NTSC / North American version).** No disc image or
+> game data is included: the installer reads your copy in your browser and puts its files in the package for you. Keep
+> the package to yourself.
 
 ## How to get it
 
-**On Windows:** download this repository (**Code → Download ZIP**, or **Source code (zip)** on a release), extract it
-to a short folder such as `C:\nbastreet3`, and double-click **`STREETV3NX Builder.bat`**. It installs the tools,
-builds the game from your copy and copies it to your SD card. The **[step-by-step guide](docs/windows-guide.md)**
-walks you through it.
-
-**On Linux or macOS**, or by hand: see **[docs/building.md](docs/building.md)**.
+**👉 [Open the STREETV3NX installer](https://sbananz.github.io/STREETV3NX-installer/)**. It runs in Chrome, Edge or
+Firefox on any computer. Nothing to install, and no build.
 
 **You need:**
-- Your own **NBA Street V3 for the original Xbox, NTSC version**: a disc image (`.iso`) or the game's files (the folder
-  with `default.xbe`, `fe`, `xf` and the rest)
+- Your own **NBA Street V3 for the original Xbox, NTSC version**: a disc image (`.iso`, full dump or xiso) or the
+  game's files (the folder with `default.xbe`, `fe`, `xf` and the rest)
 - A **Switch with custom firmware** and the Homebrew Menu, with about 7.5 GB free on the SD card
-- A Windows, Linux or macOS computer with Docker and about 15 GB free
+
+**Then:**
+1. **Choose your game** on the installer page: your disc image, or the game folder. The page checks that it is the
+   NTSC release.
+2. **Create STREETV3NX.zip** (about 2.1 GB). It downloads straight to your computer.
+3. **Extract the zip to the root of your SD card.** You get `sdmc:/switch/streetv3nx/`.
+
+**Everything happens in your browser.** Your disc image and game files are read on your own computer and are
+**never uploaded** anywhere. The page only downloads the STREETV3NX program and checks its fingerprint. It then copies
+your files straight into the zip on your computer. After the first visit, it even works offline.
 
 **Only this exact game executable works**, because STREETV3NX is translated from it:
 
@@ -40,7 +45,12 @@ walks you through it.
 | SHA-1 | `d7676ac8f729c056d5b24dfda3a42aec103599f1` |
 | Size | 4,595,712 bytes (title ID `45410058`) |
 
-The PAL and Japanese releases, the PS2 and GameCube versions, and modified copies won't work. The builder checks.
+The PAL and Japanese releases, the PS2 and GameCube versions, and modified copies are refused, and the page tells you
+which one you have.
+
+**Updating:** on the installer page, choose your game again (only `default.xbe` is needed) and press
+**Create STREETV3NX-update.zip**. It holds only the new `STREETV3NX.nro`, README and licences, so your settings and
+saves stay as they are. Extract it the same way.
 
 ## Playing
 
@@ -98,7 +108,8 @@ To turn a setting on, remove the `#` in front of it.
 
 | Problem | Try |
 |---|---|
-| The builder refuses your game | Your copy is not the NTSC release (see the table above), or it is damaged or modified. |
+| The installer refuses your game | It shows a code: your copy is not the NTSC release (see the table above), or it is damaged or modified. Include that code in a bug report. |
+| The installer can't save the download | Use a normal (not private) window of Chrome, Edge or Firefox, with about 2.5 GB free on the computer. |
 | "Not enough memory" on the Switch | Start it by holding R over a game, not from the Album. |
 | Black screen or broken picture | `RECOMP_VK_PRESENT=0` in the settings file |
 | Geometry looks wrong | `RECOMP_VSH_INDEXED=0` |
@@ -118,7 +129,8 @@ from the SD card.
 
 ## Building it yourself
 
-See **[docs/building.md](docs/building.md)** (Linux, macOS, Windows by hand), or the Windows
+You don't need to: the installer has the ready-made program. To build `STREETV3NX.nro` from source anyway, see
+**[docs/building.md](docs/building.md)** (Linux, macOS, Windows by hand), or use the Windows
 **[STREETV3NX Builder](docs/windows-guide.md)**. building.md also explains how the port works.
 
 ## Credits and acknowledgments
@@ -144,9 +156,9 @@ nbastreet3 stands on the work of these projects and people:
 - nbastreet3 / STREETV3NX is an unofficial fan project. It is not affiliated with or endorsed by Electronic Arts, the
   NBA, Microsoft or Nintendo. *NBA Street* is a trademark of Electronic Arts, the NBA and team names and logos are
   trademarks of NBA Properties, Xbox is a trademark of Microsoft, and Nintendo Switch is a trademark of Nintendo.
-- **No disc image, game data, music or video is distributed**, and neither is the original game executable or any
-  code translated from it. You need your own legally obtained copy of the game. The program you build holds code
-  translated from your copy, so it is for your own use and must not be shared.
+- **No disc image, game data, music or video is distributed**, and neither is the original game executable. You need
+  your own legally obtained copy of the game. The installer reads it only inside your browser and never uploads it. The
+  package it makes holds your own game files, so it is for your own use and must not be shared.
 - Licences: this project is distributed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`, see
   [LICENSE](LICENSE)), because it includes code from OpenTrickyNX, SSX3NX and STREETV2-NX under that licence. Code
   from SSX3-recomp was released under GPL-2.0-or-later and is used here under GPL-3.0. The xboxrecomp changes in
