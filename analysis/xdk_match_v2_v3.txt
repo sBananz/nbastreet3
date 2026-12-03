@@ -1,0 +1,21 @@
+001CE11C media_check: no match down to 8 instructions
+001D0F38 fmod: 13 insns match at 00301F88
+0021DB9A dsound_fxdl: 48 insns match at 003678B9
+00207D42 gamma: 23 insns match at 00359CFD
+0020A1C0 pgraph_isr: 48 insns match at 0035B1D0
+00205820 blockontime: 16 insns match at 003570C0
+0022594C XInputOpen: 34 insns match at 003A1FD2
+002259A2 XInputClose: 3 insns match at 00016996 000853E0 001E8250 0021D422 0022E813 0030D67F (+4 more)
+002259AE XInputGetCaps: 32 insns match at 003A2034
+00225B8C XInputGetState: 8 insns match at 003A220C
+00225BF8 XInputSetState: 17 insns match at 003A227F
+00225C74 XGetDeviceChanges: 47 insns match at 003A1F65
+002258DF XGetDevices: 4 insns match at 003A1BF1
+001CF043 D3DXPerspFovLH: 48 insns match at 0030BE4B
+001C9459 XGetVideoStandard: 17 insns match at 0021257F
+001C94BC XGetVideoFlags: 30 insns match at 00212183
+001D9CD0 ea_strm_next: 18 insns match at 002B1370
+001DA230 ea_strm_purge: 8 insns match at 002B18D0
+002055F0 d3d_a: 9 insns match at 00356DF0
+00205620 d3d_b: no match down to 8 instructions
+00205700 d3d_c: no match down to 8 instructions

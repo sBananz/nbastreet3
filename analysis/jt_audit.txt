@@ -1,0 +1,14 @@
+jt_audit: 424 indexed jumps (521 lifted sites; 2 not recognised as switches): 421 complete (0 with a suspect bound), 0 FATAL, 2 TAIL-only, 0 to check by hand; 39 bounds read heuristically
+  DATA  recomp_0028.c:19692 sub_0015B432 jmp 0015B465 table 0015B494: 3 unlifted case(s) in a misdecoded data fragment, ignored -- sub_0015B3F0's jump table decoded as code (real switch: sub_0015B450, complete)
+  TAIL  recomp_0028.c:22674 sub_0015C290 jmp 0015C2C0 table 0015C32C: 3 of 4 targets emitted; bound 3+1
+        lifted entries (tail-called):         0015C31B
+  TAIL  recomp_0028.c:24958 sub_0015CD70 jmp 0015CD9C table 0015CDE4: switch not recognised (indirect tail jmp); bound 3+1
+        lifted entries (tail-called):         0015CDA3 0015CDB3 0015CDC3 0015CDD3
+  ?     recomp_0086.c:32363 sub_0037C21B table 0037C515: no `jmp [r*4+table]` found in the XBE (not a plain switch)
+  ?     recomp_0086.c:32635 sub_0037C21B table 0037C565: no `jmp [r*4+table]` found in the XBE (not a plain switch)
+  ?     recomp_0086.c:36104 sub_0037D923 table 0037DBD5: no `jmp [r*4+table]` found in the XBE (not a plain switch)
+  ?     recomp_0087.c:11095 sub_00381CC0 table 00381DBC: no `jmp [r*4+table]` found in the XBE (not a plain switch)
+  ?     recomp_0087.c:30842 sub_003881C0 table 00388819: no `jmp [r*4+table]` found in the XBE (not a plain switch)
+  ?     recomp_0088.c:29651 sub_003935D8 table 0039362D: no `jmp [r*4+table]` found in the XBE (not a plain switch)
+  ?     recomp_0089.c:10677 sub_0039820A table 00398556: no `jmp [r*4+table]` found in the XBE (not a plain switch)
+  ?     recomp_0089.c:37848 sub_003A07AE table 003A0C1C: no `jmp [r*4+table]` found in the XBE (not a plain switch)

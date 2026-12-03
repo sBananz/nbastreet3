@@ -1,0 +1,403 @@
+#  =====================================================================
+#   NBA Street V3 for Nintendo Switch (STREETV3NX) -- settings
+#  =====================================================================
+#
+#  One setting per line: NAME=value. A line starting with '#' is ignored,
+#  so to turn a setting on, remove the '#' in front of it.
+#
+#  BRING-UP COPY: this file is NBA Street Vol. 2's (NBASV2NX) with the names
+#  changed. Nothing here has been tested with NBA Street V3 yet. Settings
+#  for features not carried over (button icons, Pro Controller picture,
+#  Switch text, 60 Hz/PAL options) do nothing until they are. Review every
+#  section before a release (PORTING_PLAN.md, phase P6).
+#
+#  Sections:
+#    1. Controls
+#    2. Picture
+#    3. Performance and clocks
+#    4. Startup and storage
+#    5. Troubleshooting (only if something looks or sounds wrong)
+#    6. Developer tools (frame-rate display, profilers, logging)
+
+
+#  ---------------------------------------------------------------------
+#   1. CONTROLS
+#  ---------------------------------------------------------------------
+
+# Match buttons. 0 = the Xbox layout by position: Switch A = Shoot,
+# B = Pass, Y / X = the two trick buttons. 1 = by Nintendo label instead
+# (Switch A = Xbox A = Pass, B = Shoot).
+#STREETV3NX_PS2_CONTROLS=1
+
+# Menus: A confirm, B back (the Nintendo way). 0 = the Xbox positions in the
+# menus too (B confirm, A back).
+#STREETV3NX_MENU_AB=0
+
+# Shoulders: L, R, ZL and ZR are all turbo, and any two held together trigger
+# the Gamebreaker (Xbox Black + White). 0 = L / R are Black / White and ZL / ZR
+# the turbo triggers, as on the Xbox pad.
+#STREETV3NX_SHOULDER_TURBO=0
+
+# Sticks: the Switch stick's round range is stretched to the Xbox pad's
+# square one, so full diagonals move at full speed (without it, ball
+# handlers sometimes broke into jukes on diagonals). 0 = the raw stick.
+#STREETV3NX_STICK_SQUARE=0
+
+# On-screen button prompts drawn as Switch buttons (A B X Y, - +, and the
+# Help prompt as L+R -- or R with SHOULDER_TURBO=0; Black / White as L / R), matching
+# the settings above: in the menus and pause screens the A / B icons follow
+# the menus (A = Select, B = Back); on the match HUD they follow the court
+# buttons (the Xbox A prompt reads B = Pass). Nothing on the SD card: the
+# icons are repainted as the game loads them. 0 = the original Xbox icons.
+#STREETV3NX_BUTTON_ICONS=0
+
+# STREETV3NX_ICONS_MENU_AB=0: menu icons by button position too (the Xbox A
+# prompt reads B everywhere).
+#STREETV3NX_ICONS_MENU_AB=0
+
+# Controller Layout (Options) and the pause menu's controls page show a
+# Pro Controller instead of the Xbox controller, its sticks, D-pad and
+# face buttons where the screen's callouts point (X Y A B by position, as the
+# pad reads them). Your own picture: icons/pro_controller.png in this folder
+# (framed like the built-in one, 880x656). 0 = the Xbox controller.
+#STREETV3NX_PRO_CONTROLLER=0
+
+# Memory-card messages say "Nintendo Switch" instead of "Xbox" ("Please
+# don't turn off your Nintendo Switch console", "System memory"); a patched
+# copy of fe/locale.viv is written to override/ here, the game files stay as
+# they are. The main menu's "Xbox Live" entry reads "Online". 0 = the
+# original text.
+#STREETV3NX_SWITCH_TEXT=0
+
+# The main menu's Online entry is greyed out and skipped by the cursor (the
+# game's own layout when online play is unavailable; there is no network
+# here). 1 = selectable, as on the disc.
+#STREETV3NX_ONLINE_MENU=1
+
+
+#  ---------------------------------------------------------------------
+#   2. PICTURE
+#  ---------------------------------------------------------------------
+
+# Widescreen. Default 1 = true 16:9: the game's camera sees wider, so the
+# court and players keep their shape (not a stretch). 0 = the original 4:3
+# with side bars; W:H (e.g. 21:9) for another shape.
+# Scenery near the left / right edges is no longer culled at the old 4:3
+# edge (it popped in and out). RECOMP_WIDE_CULL=0: the game's own culling.
+# A factor instead (1 = the full 16:9 view, 1.333): 1.22 draws less in a
+# match (faster) but culls scenery right at the left / right edges again.
+#RECOMP_WIDE_CULL=1.22
+
+# Reads of up to 64 KB from the game files come from a 256 KB read-ahead
+# window (fewer SD card round trips while menus load items). 0 = off.
+#RECOMP_READ_CACHE=0
+
+# Create Look / V3 Store item previews are video clips decoded on the CPU;
+# their inner loops run as native code. 0 = the game's own (lifted) code.
+#STREETV3NX_NATIVE_VIDEO=0
+
+# Create Look / V3 Store thumbnails: the game builds each one's palette with
+# a colour quantiser (box statistics, principal axis, histogram, partition);
+# those loops run as native code. 0 = the game's own (lifted) code.
+#STREETV3NX_NATIVE_UNPACK=0
+
+# The game's quaternion and 4x4 matrix product helpers (animation, scene) as
+# native code, bit-identical results. 0 = the lifted code.
+#STREETV3NX_NATIVE_MATH=0
+
+# The D3D index-draw and shader-constant push-buffer writers as native code
+# (same push-buffer words, one copy instead of a word at a time). 0 = the
+# lifted code.
+#STREETV3NX_NATIVE_D3D=0
+
+# Big loaded textures are checked for changes by a sample of their bytes
+# (RECOMP_TEX_RECHECK frames apart, default 4) and hashed in full again after
+# this many frames (default 32). Lower if a texture ever shows stale.
+#RECOMP_TEX_FULL_EVERY=8
+# Big linear textures: sampled every frame, hashed in full this many frames
+# apart (default 4). 1 = in full every frame (if one ever shows stale).
+#RECOMP_TEX_LINEAR_FULL_EVERY=1
+#RECOMP_WIDESCREEN=0
+
+# Menus, frames and the HUD in widescreen. stretch = drawn across the full
+# width; center = kept 4:3 in the middle (some menu panels can look doubled).
+RECOMP_WIDESCREEN_2D=stretch
+
+# Glow / post-process passes in matches (four small offscreen passes a
+# frame). 1 = skipped: a little less GPU work, no glow. Set per mode: the
+# game switches when the Switch is docked or undocked (also mid-match).
+RECOMP_HANDHELD_NO_GLOW=1
+RECOMP_DOCKED_NO_GLOW=0
+# Forces one setting for both modes when set (1 = no glow, 0 = glow).
+#RECOMP_VKR_NO_GLOW=1
+
+# Smoothing and texture options (0 = off).
+RECOMP_MSAA=1
+RECOMP_ANISO=4
+RECOMP_HDTEX=0
+RECOMP_CRT=0
+
+# Internal resolution in lines (the game draws 480), per mode. 480 = native
+# (853x480 widescreen, 640x480 at 4:3). 360 = 640x360 widescreen, exactly
+# half the 1280x720 screen: ~44% fewer pixels for the handheld GPU, softer
+# HUD text. 720 = sharper (1280x720 widescreen, 960x720 at 4:3), for the
+# faster docked GPU. The game switches when the Switch is docked or undocked.
+RECOMP_HANDHELD_RES=720
+RECOMP_DOCKED_RES=720
+# Frames queued for the screen (swapchain images). The Switch's display
+# driver needs at least 3, so 2 is not possible here (the log says so); the
+# setting is for other platforms.
+#RECOMP_VK_FRAMES_IN_FLIGHT=3
+# Handheld 720 (1280x720) = the screen's own pixels, no stretch, so no
+# sharpening (RECOMP_PRESENT_SHARPEN=0). At 600 the [FPS] lines showed
+# "wait/frame gpu 0.0 ms" through a whole match (up to 539 draws): the GPU
+# was never what held a frame back. If 720 makes it wait (gpu well above 0
+# on the slow seconds), go back to 600 with RECOMP_PRESENT_SHARPEN=0.30.
+# 600 (1066x600): ~30% less GPU fill than 720. 648 (1152x648, 90% of the screen's lines, with
+# RECOMP_PRESENT_SHARPEN=0.25) is a little sharper if you prefer it to the
+# last few frames; 720 = the screen's own pixels (set
+# RECOMP_PRESENT_SHARPEN=0 with it); 480 with RECOMP_PRESENT_SHARPEN=0.5 if
+# frames still drop.
+# 576 (1024x576, ~8% fewer pixels than 600) and 540 (960x540, ~19% fewer,
+# exactly 3/4 of the screen) are the next steps down -- but only if the
+# [FPS] lines show the GPU waiting: "wait/frame gpu" well above 0 on the
+# slow seconds. With it near 0 the frame time is CPU work and a lower
+# resolution only makes the picture softer.
+# Sharpening when the picture is stretched to the screen (480 -> 720 lines
+# is 1.5x and looks soft; at 720 there is no stretch: 0). 0 = off, 0.5 =
+# light, 1 = strong.
+RECOMP_PRESENT_SHARPEN=0.0
+# Picture brightness on the way to the screen (after the game's own Xbox
+# gamma ramp, when it sets one). GAMMA lifts the midtones and shadows,
+# pow(colour, 1 / gamma): black stays black and white stays white, so the
+# street contrast and the highlights hold; higher = brighter midtones (1.2 is
+# clearly lighter, 1.3+ starts to look washed out). BRIGHTNESS scales the
+# whole picture before it is clamped (1.06 = +6%; above ~1.1 bright areas
+# start to clip). SATURATION pushes colours away from their own brightness
+# (Rec. 709 luma), which stays put: 1.12 = a little more vivid, 1.25+ gets
+# cartoonish, below 1 is duller, 0 is greyscale. 1.0 = neutral for each:
+# set all three to 1.0 for the game's original look.
+RECOMP_PRESENT_GAMMA=1.18
+RECOMP_PRESENT_BRIGHTNESS=1.06
+RECOMP_PRESENT_SATURATION=1.12
+# Forces one resolution for both modes when set.
+#RECOMP_RES=480
+
+
+#  ---------------------------------------------------------------------
+#   3. PERFORMANCE AND CLOCKS
+#  ---------------------------------------------------------------------
+
+# Clock speeds in MHz while the game runs. 0 (the default) = the system's
+# own: stock handheld is CPU 1020, GPU 307-460, memory 1331. Stock clocks
+# are the target, but not yet confirmed to hold 60 FPS in a match: the game
+# counts frames, so below 60 FPS a match also plays slower. If it does,
+# the Switch's highest clocks are CPU 1785, GPU 768, memory 1600.
+STREETV3NX_CPU_MHZ=0
+STREETV3NX_GPU_MHZ=0
+STREETV3NX_MEM_MHZ=0
+
+# 1 = use the clocks above even while sys-clk / Horizon OC is running.
+# 0 = let sys-clk's profile decide. (A .nro runs inside whichever game
+# hosts the Homebrew Menu, so a sys-clk profile made for this game never
+# applies.)
+STREETV3NX_CLOCK_FORCE=0
+
+# Frame rate. This is the NTSC game: it runs at 60 Hz, the Switch screen's
+# rate, so there is no PAL judder and no 50/60 option.
+# One frame per vblank (default 60; 0 = uncapped, the menus then run fast).
+#RECOMP_FLIP_HZ=60
+
+
+#  ---------------------------------------------------------------------
+#   4. STARTUP AND STORAGE
+#  ---------------------------------------------------------------------
+
+# Where the game files and the system files live.
+#RECOMP_GAME_DIR=sdmc:/switch/streetv3nx/game
+#RECOMP_SYSTEM_DIR=sdmc:/switch/streetv3nx
+
+# Saves (Be a Legend, Create-a-Baller, unlocks, settings) are ordinary files
+# in game/UDATA/45410027/ on the SD card. Back that folder up. This sends
+# them to another folder instead.
+#RECOMP_SAVE_DIR=sdmc:/switch/streetv3nx/saves
+
+# The emulated Xbox hard disk (Partition0-5.img, about 5.2 GB created at
+# first start). Experimental: cap each image at this many MB (the game
+# still sees the full size).
+#STREETV3NX_PART_MB=64
+
+# Vulkan pipelines are kept in vk_pipeline.cache beside the .nro, so only
+# the first start compiles them. 0 = no cache.
+#STREETV3NX_VK_PIPECACHE=0
+
+
+#  ---------------------------------------------------------------------
+#   5. TROUBLESHOOTING
+#  ---------------------------------------------------------------------
+#  Everything here is tested at its default. Each setting switches one
+#  method to another. Try one if you see a specific problem.
+
+# Frames go straight to the screen from the GPU (Vulkan swapchain).
+# Black screen or a broken picture: 0 = the old way (CPU copy).
+RECOMP_VK_PRESENT=1
+# Only with RECOMP_VK_PRESENT=1: 0 = frames are not also copied back into the
+# game's memory (saves a blit and a copy per frame on the GPU). Try it for
+# speed; if a pause or replay background turns black or stale, remove it.
+#RECOMP_VK_READBACK=0
+# Vertex programs (players, crowd) compiled per program on the GPU instead
+# of interpreted. The first match after an update compiles them in the
+# background (a little slower until done; cached after). Broken or exploding
+# 3D models: 0 = the interpreter.
+#RECOMP_VKR_VSH_SPEC=0
+# Only with RECOMP_VK_PRESENT=0: 0 = a linear copy plus libnx's conversion.
+#RECOMP_FB_TILED=0
+
+# Compressed textures (DXT1/3/5) go to the GPU as they are: less CPU work.
+# Vol. 2 turned every player's eyes red this way; not yet checked in V3. If
+# eyes or other textures look wrong: 0 = decoded on the CPU, as before.
+RECOMP_TEX_DXT_NATIVE=1
+# Only with RECOMP_TEX_DXT_NATIVE=1: 1 = only textures whose own smaller
+# levels go down to 4x4 (try it if a distant surface shimmers);
+# MIPCHECK=0 / LOD=0 turn off two checks on the game's smaller levels.
+#RECOMP_TEX_DXT_FULL_CHAIN=1
+#RECOMP_TEX_DXT_MIPCHECK=0
+#RECOMP_TEX_DXT_LOD=0
+
+# A texture shows late or wrong for a moment: hash every texture fully.
+#RECOMP_TEX_SAMPLED_HASH=0
+
+# Geometry looks wrong (stretched or missing shapes):
+#RECOMP_VSH_INDEXED=0
+
+# Crackling music or speech: keep more audio buffered (ms, default 80).
+#RECOMP_APU_STREAM_CUSHION_MS=120
+# Sound buffers of 21 ms queued at the speaker (default 8, 4..12). More
+# absorbs a late frame; each adds 21 ms of delay.
+#STREETV3NX_AUDIO_BUFS=6
+
+# The game's offscreen 640x576 surfaces are drawn on the GPU. 0 = in
+# software (very slow -- only to compare a picture that looks wrong).
+#RECOMP_VKR_LINEAR_RT=0
+
+# GPU work shortcuts (0 = the long way; all give the same result):
+#RECOMP_FETCH_PLAN=0
+#RECOMP_TEX_INFO_CACHE=0
+#RECOMP_TEX_DECODE_FAST=0
+#RECOMP_PB_RUN_BATCH=0
+#RECOMP_PB_METHOD_TABLE=0
+
+# The game's GPU "kick" is answered at once. 1 = the original wait (slower).
+#STREETV3NX_KICK_SPIN=1
+
+# Freed graphics memory is reused 100 ms after the game frees it (without
+# it the menus run out of memory at Team Select). 0 = never reuse.
+#RECOMP_CONTIG_RECLAIM=0
+# Reuse in the general heap too (experimental, off).
+#RECOMP_HEAP_RECLAIM=1
+
+# Delete a file the game leaves empty (0 bytes) when it closes it.
+# Off: the game may keep empty files on purpose.
+#STREETV3NX_DROP_EMPTY_FILES=1
+
+# Renderer: vk (Vulkan, the default) or sw (software -- very slow).
+RECOMP_GPU=vk
+
+
+#  ---------------------------------------------------------------------
+#   6. DEVELOPER TOOLS
+#  ---------------------------------------------------------------------
+#  Off for play (release settings): the stats and the profiler cost a few
+#  percent of speed. Their lines reach the log at any RECOMP_LOG_LEVEL.
+#  They write to STREETV3NX.log beside the game (the previous run's is kept
+#  as STREETV3NX.prev.log).
+#
+#  Stock-clock profile (what to send for the speed work): clocks at 0
+#  (section 3), XBOX_SHOW_FPS=1, STREETV3NX_CPU_STATS=1 and
+#  STREETV3NX_GUEST_PROF=1 below, RECOMP_LOG_LEVEL=info, and one full
+#  pick-up match.
+
+# Log detail. error = errors only (the least SD card writing; hang and
+# stall reports are still written). warn = warnings too ([CAMFIX], [PROJ]).
+# info = the full trace a bug report needs. debug / trace = more still.
+# error for play. warn adds the diagnostics ([OHCI] pad stalls, [APU-STREAM]
+# music, [CAMFIX]) -- use it when sending a log for a bug. For a profile run:
+# info with STREETV3NX_GUEST_PROF, STREETV3NX_CPU_STATS and RECOMP_VKR_STATS.
+RECOMP_LOG_LEVEL=error
+
+# Frame rate and draw count in the top-left corner of the screen (with
+# STREETV3NX_CPU_STATS=1 also the per-core load). XBOX_SHOW_FPS below is only
+# the log line; this is the on-screen counter.
+RECOMP_FPS_OVERLAY=1
+# A frame-rate line in the log once a second (on while testing speed).
+XBOX_SHOW_FPS=1
+# Frame-time percentiles once a second.
+#RECOMP_FRAME_STATS=1
+
+# Per-core / per-thread load (with the overlay: on screen too).
+#STREETV3NX_CPU_STATS=1
+# [SPLIT]: the game thread's main loop per pass, once a second in a match.
+#STREETV3NX_SPLIT_STATS=1
+# Profiler: the busiest game functions in matches, every 10 s. Needs
+# STREETV3NX.sym beside the .nro.
+#STREETV3NX_GUEST_PROF=1
+#STREETV3NX_GUEST_PROF_HZ=500
+#STREETV3NX_GUEST_PROF_SEC=10
+# The Vulkan renderer's and the GPU executor's per-draw costs.
+#RECOMP_VKR_STATS=1
+#RECOMP_EXEC_STATS=1
+# [TEXHASH]: texture bytes hashed per frame (linear / swizzled, full /
+# sampled), every 600 frames. Needs RECOMP_LOG_LEVEL=warn or lower.
+#RECOMP_TEX_STATS=1
+# GPU time per frame: frames whose GPU work took longer than N ms are logged
+# with their eight most expensive draws ([GPUPROF], at most 60 frames). It
+# times every draw, which costs some speed while it is on.
+#RECOMP_VKR_GPUPROF=40
+# GPU software-method traps, and the ten longest kernel waits each second.
+#RECOMP_SWM_STATS=1
+#RECOMP_WAIT_STATS=1
+
+# Hang report after N seconds without a new frame (default 6; 0 = off).
+#RECOMP_STALL_SECS=6
+# Where the game thread spins when it runs at 100% for 4 s (0 = off).
+#RECOMP_HOTPC=0
+
+# Every save-file access, even at warn.
+#RECOMP_SAVE_TRACE=1
+# Pad input: [PAD] button changes, [XINPUT] the game's own pad calls (4000
+# lines at most; clicking both sticks then samples the game thread), USB.
+#RECOMP_PAD_LOG=1
+#RECOMP_XINPUT_LOG=1
+#RECOMP_USB_STATS=1
+#RECOMP_OHCI_EARLY_IRQ=1
+# Button-icon picks, one [ICONSPR] line per different call.
+#STREETV3NX_ICON_TRACE=1
+
+# Audio: mixbin levels, queue depth, filters, per-sound lines and .wav dumps
+# (the dumps make the sound stutter), the old hard clamp.
+#RECOMP_APU_LEVEL=1
+#RECOMP_APU_BINS=1
+#RECOMP_APU_NO_LPF=1
+#RECOMP_APU_VOICE_LOG=1
+#RECOMP_APU_DUMP=8
+#RECOMP_APU_HARDCLIP=1
+
+# Kernel: trace length, and which call changes a guest dword.
+#RECOMP_KERNEL_LOG_BUDGET=2000
+#RECOMP_KERNEL_WATCH=0x002114CC
+#RECOMP_KERNEL_WATCH_ALL=1
+
+# Compressed textures: keep those under N texels decoded, and dump the
+# first small ones to texdump/ (only with RECOMP_TEX_DXT_NATIVE=1).
+#RECOMP_TEX_DXT_NATIVE_MIN=4096
+#RECOMP_TEX_DXT_DUMP=1
+
+# Threads: 0 keeps everything on core 0 / at the lowest priority.
+#STREETV3NX_CORES=0
+#STREETV3NX_CORE_PIN=1
+#STREETV3NX_CORE_OTHERS=0x6
+#STREETV3NX_HOST_PRIO=0
+#STREETV3NX_AUDIO_PRIO=0x2B
+# GPU executor polling (microseconds).
+#RECOMP_ACK_POLL_US=20
+#RECOMP_EXEC_IDLE_US=50

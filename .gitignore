@@ -1,0 +1,45 @@
+# The game (your own rip) and everything derived from it -- never commit.
+game/
+generated/
+*.xbe
+*.iso
+*.xiso
+
+# Build output
+build*/
+dist/
+*.nro
+*.nacp
+*.sym
+*.nsp
+*.elf
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.pdb
+
+# CMake / IDE / OS
+CMakeCache.txt
+CMakeFiles/
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Run output
+*.log
+logs/
+__pycache__/
+
+# --- STREETV3NX public repo: never publish -----------------------------------
+# Switch screenshots, dist zips, texture dumps
+/*.jpg
+*.zip
+texdump/
+# Local agent notes
+CLAUDE.md
+.claude/
+PORTING_PLAN.md
