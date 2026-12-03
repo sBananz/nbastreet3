@@ -5,11 +5,8 @@
 #  One setting per line: NAME=value. A line starting with '#' is ignored,
 #  so to turn a setting on, remove the '#' in front of it.
 #
-#  BRING-UP COPY: this file is NBA Street Vol. 2's (NBASV2NX) with the names
-#  changed. Nothing here has been tested with NBA Street V3 yet. Settings
-#  for features not carried over (button icons, Pro Controller picture,
-#  Switch text, 60 Hz/PAL options) do nothing until they are. Review every
-#  section before a release (PORTING_PLAN.md, phase P6).
+#  The defaults are the tested ones: you only need to change something here
+#  to taste, or when the README or a bug report asks you to.
 #
 #  Sections:
 #    1. Controls

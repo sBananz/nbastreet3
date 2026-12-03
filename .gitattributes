@@ -1,0 +1,8 @@
+# Windows-side scripts keep CRLF; shell scripts and patches stay LF.
+# (No Git LFS, unlike SSX3NX: the build embeds assets/pro_controller.png, and
+# GitHub's "Source code (zip)" leaves LFS files out.)
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+*.sh   text eol=lf
+*.patch text eol=lf
+*.png  binary
